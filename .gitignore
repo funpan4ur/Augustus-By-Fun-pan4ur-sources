@@ -1,0 +1,30 @@
+/.gradle/
+/build/
+/run/
+/out/
+/augustus/
+/logs/
+/crash-reports/
+*.log
+hs_err_pid*.log
+*.hprof
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# ---- release packaging ------------------------------------------------
+/dist/
+/runtime/
+/client/
+/Augustus By Fun pan4ur/
+/launcher-bg-*.png
+/launcher-ui-*.png
+/launcher-preview.png
+/launcher-smoke.png
+/launcher-error.log
+*.zip

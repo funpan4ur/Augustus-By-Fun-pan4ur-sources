@@ -1,0 +1,53 @@
+name: Release
+
+# Собирает клиент, упаковывает лаунчер с Java 8 и публикует ZIP в Releases.
+# Запускается при пуше тега версии, например: b4.23.5
+#   git tag b4.23.5
+#   git push origin b4.23.5
+
+on:
+  push:
+    tags:
+      - 'b*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDKs
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            21
+
+      - name: Build client jar
+        shell: pwsh
+        run: .\gradlew.bat build --no-daemon
+
+      - name: Package launcher
+        shell: pwsh
+        run: .\package-release.ps1 -Version ${{ github.ref_name }}
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Augustus Pasta ${{ github.ref_name }}
+          files: dist/AugustusPasta-*.zip
+          body: |
+            Готовый лаунчер Augustus Pasta: клиент + встроенная Java 8.
+
+            **Как запустить**
+            1. Скачайте ZIP ниже.
+            2. Распакуйте в любую папку (не запускайте из архива).
+            3. Двойной клик по `AugustusPasta.vbs`.
+            4. Нажмите `LAUNCH CLIENT`.
+
+            Исходники для игры не нужны. SmartScreen: «Подробнее» → «Выполнить в любом случае».
