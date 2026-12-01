@@ -19,6 +19,8 @@
 
 OpenAugustus Plus is an improved version of OpenAugustus b4.23.3 with its own fixes, refinements and features. Development continues: more updates are planned, and suggestions and pull requests are welcome.
 
+> **Готовый лаунчер без исходников:** [Augustus By Fun pan4ur](https://github.com/funpan4ur/Augustus-By-Fun-pan4ur/releases/latest) — клиент и встроенная Java 8 в одном архиве.
+
 ## About
 
 OpenAugustus is a source reconstruction of the Augustus b4.23.3 client for Minecraft 1.8.9, with OptiFine, Baritone, ViaVersion and WDL built in. OpenAugustus Plus builds on it with interface work, bug fixes and cleanup. Every change is listed in the [commit history](https://github.com/hexwhites/OpenAugustus-Plus/commits/main).
