@@ -18,6 +18,8 @@ hs_err_pid*.log
 Thumbs.db
 
 # ---- release packaging ------------------------------------------------
+# CI workflow is kept outside git (gh token has no `workflow` scope)
+/.github/workflows/
 /dist/
 /runtime/
 /client/

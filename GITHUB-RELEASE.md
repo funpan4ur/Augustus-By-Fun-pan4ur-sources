@@ -115,17 +115,39 @@ https://github.com/<твой_ник>/augustus-pasta/releases/latest
 
 ---
 
-## 6. Вариант В: автоматически по тегу (GitHub Actions)
+## 6. Автоматическая сборка по тегу (опционально)
 
-В проекте уже лежит `.github/workflows/release.yml`.
-Если репозиторий с исходниками приватный и в нём включены Actions:
+В проекте есть готовый workflow `.github/workflows/release.yml`, но он
+намеренно **не добавлен в git**: токен `gh` без scope `workflow` не может
+пушить такие файлы.
 
-```bat
-git tag b4.23.5
-git push origin b4.23.5
-```
+Готовый файл лежит вне репозитория — `dist\release-workflow.yml`.
+Чтобы включить автосборку по тегу:
 
-Экшен сам:
+1. Дай токену право `workflow`:
+
+   ```bat
+   gh auth refresh -s workflow
+   ```
+
+2. Положи файл обратно и закоммить:
+
+   ```bat
+   mkdir .github\workflows
+   copy dist\release-workflow.yml .github\workflows\release.yml
+   git add -f .github/workflows/release.yml
+   git commit -m "Add release workflow"
+   git push
+   ```
+
+3. Дальше тег запускает сборку и публикацию:
+
+   ```bat
+   git tag b4.23.5
+   git push origin b4.23.5
+   ```
+
+Workflow сам:
 1. поставит JDK 8 и JDK 21,
 2. соберёт `OpenAugustus-Plus.jar`,
 3. скачает Temurin 8,
@@ -133,8 +155,8 @@ git push origin b4.23.5
 5. создаст Release с этим архивом.
 
 Workflow публикует релиз **в тот репозиторий, где лежат исходники**.
-Если нужна публичная витрина — проще собрать локально (шаг 1)
-и залить через `gh release create -R ...` (вариант А).
+Если нужна публичная витрина без исходников — собери локально (шаг 1)
+и залей через `gh release create -R ...` (вариант А).
 
 ---
 
