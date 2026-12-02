@@ -14,5 +14,5 @@ If Not fso.FileExists(ps1) Then
 End If
 
 sh.CurrentDirectory = root
-cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File """ & ps1 & """"
-sh.Run cmd, 0, False
+cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -NoLogo -File """ & ps1 & """"
+sh.Run cmd, 1, False

@@ -64,7 +64,9 @@ java -jar build\libs\OpenAugustus-Plus.jar
 package-release.bat
 ```
 
-It produces `dist\AugustusPasta-<version>-win64.zip` containing the client jar, the neon launcher and a bundled Eclipse Temurin 8 runtime. Players unpack the ZIP, double-click `AugustusPasta.vbs` and press `LAUNCH CLIENT` — no Java installation required. Client data lives in the `Augustus By Fun pan4ur` folder next to the launcher.
+It produces `dist\AugustusPasta-<version>-win64.zip` containing the client jar, the console launcher and a bundled Eclipse Temurin 8 runtime. Players unpack the ZIP, double-click `AugustusPasta.vbs`, pick `1` (LAUNCH CLIENT) and press Enter — no Java installation required. The launcher writes nothing to the desktop: no shortcuts, no images, just a console menu. Client data lives in the `Augustus By Fun pan4ur` folder next to the launcher.
+
+The old windowed launcher is kept for reference as `AugustusPastaGui.ps1`; it is not shipped in the release.
 
 See [GITHUB-RELEASE.md](GITHUB-RELEASE.md) for publishing that ZIP as a GitHub Release, so the download page contains only the launcher and never the source code.
 

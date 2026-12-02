@@ -38,26 +38,11 @@ $dataDir   = Join-Path $pkg 'Augustus By Fun pan4ur'
 New-Item -ItemType Directory -Path $clientDir -Force | Out-Null
 New-Item -ItemType Directory -Path $dataDir   -Force | Out-Null
 
-# ---- launcher art cache (generate once if missing) -----------------------
-$bgCache = Join-Path $root 'launcher-bg-v1.png'
-$uiCache = Join-Path $root 'launcher-ui-v1.png'
-if (-not (Test-Path $bgCache) -or -not (Test-Path $uiCache)) {
-    Write-Host 'Generating launcher art cache...' -ForegroundColor DarkGray
-    $ps1 = Join-Path $root 'AugustusPasta.ps1'
-    Start-Process -FilePath 'powershell.exe' `
-        -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', ('"' + $ps1 + '"'), '-Preview') `
-        -Wait -WindowStyle Hidden | Out-Null
-}
-
 # ---- copy the launcher itself -------------------------------------------
 $files = @(
     'AugustusPasta.ps1',
     'AugustusPasta.vbs',
-    'AugustusPasta.bat',
-    'launcher-icon.png',
-    'launcher-icon.ico',
-    'launcher-bg-v1.png',
-    'launcher-ui-v1.png'
+    'AugustusPasta.bat'
 )
 foreach ($f in $files) {
     $src = Join-Path $root $f
@@ -158,10 +143,10 @@ AUGUSTUS PASTA  //  $Version
   1. Распакуйте архив в любую папку, например D:\Games\Augustus Pasta.
      Запускать прямо из ZIP-архива нельзя.
   2. Двойной клик по  AugustusPasta.vbs   (запасной вариант: AugustusPasta.bat).
-  3. В лаунчере нажмите  LAUNCH CLIENT.
+  3. В консольном меню нажмите  1  (LAUNCH CLIENT) и Enter.
 
 Java 8 уже лежит внутри папки runtime - ставить её отдельно не нужно.
-Если лаунчер пишет, что Java не найдена, нажмите кнопку GET JAVA 8.
+Если лаунчер пишет, что Java не найдена, выберите пункт 5 (GET JAVA 8).
 
 Ассеты игры берутся из %APPDATA%\.minecraft. Если клиент не стартует
 из-за ассетов, один раз запустите ванильный Minecraft 1.8.9 через
@@ -171,18 +156,20 @@ Java 8 уже лежит внутри папки runtime - ставить её �
   runtime\                       встроенная Java 8 (Eclipse Temurin)
   client\OpenAugustus-Plus.jar   сам клиент
   Augustus By Fun pan4ur\        конфиги Augustusa, логи, ViaVersion
-  launcher-*.png                 оформление лаунчера (кэш картинок)
 
 Миры, ресурспаки и настройки Minecraft по-прежнему хранятся
 в %APPDATA%\.minecraft - их не трогаем.
 
-ЛАУНЧЕР УМЕЕТ
-  LAUNCH CLIENT      запустить игру
-  GET JAVA 8         открыть страницу загрузки Java 8
-  OPEN GAME FOLDER   открыть %APPDATA%\.minecraft
-  OPEN CLIENT DATA   открыть папку Augustus By Fun pan4ur
-  OPEN JAR FOLDER    открыть папку с client\OpenAugustus-Plus.jar
-  EXIT LAUNCHER      закрыть лаунчер, игра продолжит работать
+КОНСОЛЬНОЕ МЕНЮ
+  1  LAUNCH CLIENT      запустить игру
+  2  OPEN GAME FOLDER   открыть %APPDATA%\.minecraft
+  3  OPEN CLIENT DATA   открыть папку Augustus By Fun pan4ur
+  4  OPEN JAR FOLDER    открыть папку с client\OpenAugustus-Plus.jar
+  5  GET JAVA 8         открыть страницу загрузки Java 8
+  6  EXIT               закрыть лаунчер, игра продолжит работать
+
+  Нажмите цифру и Enter. R - обновить статус.
+  Лаунчер не создаёт ярлыков и картинок на рабочем столе.
 
 Если Windows SmartScreen предупреждает о неизвестном файле:
 нажмите "Подробнее" -> "Выполнить в любом случае".
@@ -193,10 +180,10 @@ Java 8 уже лежит внутри папки runtime - ставить её �
 HOW TO RUN
   1. Extract the archive into any folder (never run it inside the ZIP).
   2. Double-click  AugustusPasta.vbs   (or AugustusPasta.bat).
-  3. Press  LAUNCH CLIENT.
+  3. In the console menu press  1  (LAUNCH CLIENT) and Enter.
 
 Java 8 is bundled in the runtime folder - nothing to install.
-If Java is still not found, press the GET JAVA 8 button.
+If Java is still not found, choose 5 (GET JAVA 8) in the menu.
 
 Game assets come from %APPDATA%\.minecraft. If the client refuses to start
 because of missing assets, run vanilla Minecraft 1.8.9 once through the

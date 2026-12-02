@@ -21,9 +21,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\package-release.ps1 -Versi
 Augustus Pasta\
   AugustusPasta.vbs        <- главный файл, по нему двойной клик
   AugustusPasta.bat        <- запасной запуск
-  AugustusPasta.ps1        <- сам лаунчер
-  launcher-icon.ico/.png
-  launcher-bg-v1.png / launcher-ui-v1.png
+  AugustusPasta.ps1        <- консольный лаунчер (меню 1..6)
   README.txt
   client\OpenAugustus-Plus.jar
   runtime\                 <- встроенная Java 8 (Temurin)
@@ -163,24 +161,22 @@ Workflow публикует релиз **в тот репозиторий, гд�
 ## 7. Проверка «как у игрока»
 
 1. Распакуй ZIP в другую папку, например `D:\test\Augustus Pasta`.
-2. Двойной клик по `AugustusPasta.vbs`.
-3. В карточке **JAVA RUNTIME** должно быть `bundled runtime . Temurin 8`.
-4. Нажми `LAUNCH CLIENT`.
+2. Двойной клик по `AugustusPasta.vbs` — откроется консольное меню.
+3. В строке **JAVA** должно быть `bundled runtime  (Temurin 8)`.
+4. Нажми `1` и Enter, чтобы запустить клиент.
 
 Лаунчер использует путь относительно самого себя, поэтому работает из любой
 папки и на любом ПК с Windows x64. Папку данных `Augustus By Fun pan4ur`
-он создаёт сам при первом запуске.
+он создаёт сам при первом запуске. На рабочем столе он ничего не создаёт.
 
 ---
 
 ## 8. Обновление версии
 
-1. Поменяй `version = "..."` в `build.gradle.kts`.
-2. Если менял дизайн лаунчера — подними `$script:ArtVersion` в `AugustusPasta.ps1`
-   (иначе возьмётся старый кэш картинок).
-3. `gradlew.bat build`
-4. `package-release.bat -Version <новая_версия>`
-5. Новый тег `v<новая_версия>` и новый Release.
+1. Поменяй `version = "..."` в `build.gradle.kts` и `$script:Version` в `AugustusPasta.ps1`.
+2. `gradlew.bat build`
+3. `package-release.bat -Version <новая_версия>`
+4. Новый тег `v<новая_версия>` и новый Release.
 
 ---
 
